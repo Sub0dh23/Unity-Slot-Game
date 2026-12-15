@@ -48,21 +48,14 @@ The game simulates a premium classic 3-reel, 3-row slot machine with 5 active pa
 ```
 
 ### Symbol Tier & Payout Breakdown
-| Symbol | Type | Base Payout (3x Match) | Description & Special Behaviour |
-| :--- | :--- | :--- | :--- |
-| **Diamond** | High Tier | **100x** | Ultra-rare jackpot symbol |
-| **Triple 7** | High Tier | **50x** | Classic Vegas lucky 7 |
-| **Gold Bell** | High Tier | **30x** | Vintage casino bell |
-| **Cash Stack** | Mid Tier | **20x** | Currency bundle |
-| **Horseshoe** | Mid Tier | **15x** | Lucky horseshoe |
-| **Watermelon** | Mid Tier | **10x** | Juicy melon slice |
-| **Grapes** | Mid Tier | **8x** | Grape cluster |
-| **Plum** | Low Tier | **6x** | Sweet plum fruit |
-| **Orange** | Low Tier | **5x** | Citrus fruit |
-| **Lemon** | Low Tier | **4x** | Tangy lemon |
-| **Cherry** | Low Tier | **3x** | Classic single cherry |
-| **WILD** | Special | **50x** | Substitutes for **ANY** regular paying symbol |
-| **SCATTER** | Special | **10x + 10 Free Spins** | 3 Scatters trigger **Free Spins Mode (2x Win Multiplier)** |
+| Symbol | Type | 3x Match Payout | 2x Match Payout | Description & Special Behaviour |
+| :--- | :--- | :---: | :---: | :--- |
+| **Lucky Seven** | High Tier | **50x** | **5x** | Classic Vegas lucky 7 (`Symbol_01`) |
+| **Triple BAR** | Mid Tier | **25x** | **3x** | Classic triple BAR (`Symbol_02`) |
+| **Golden Bell** | Mid Tier | **15x** | **2x** | Vintage casino bell (`Symbol_03`) |
+| **Cherries** | Low Tier | **8x** | **1.5x** | Classic cherries (`Symbol_04`) |
+| **Wild Joker** | Special | **100x** | **10x** | Substitutes for **ANY** regular paying symbol (`Symbol_Wild`) |
+| **Star Scatter** | Special | **10 Free Spins** | — | 3+ Scatters anywhere trigger **10 Free Spins (2x Win Multiplier)** (`Symbol_Scatter`) |
 
 ---
 
@@ -131,7 +124,7 @@ When evaluating the build, verify these core mechanics & "juice" details:
   2. `Handle_PullDown`: Rapid downward stroke with mechanical socket anticipation and frame deceleration.
   3. `Handle_HoldDown`: Mechanical high-frequency vibration loop while reels are actively in motion.
   4. `Handle_ReleaseUp`: Elastic spring-back recoil (`EaseOutBack`) restoring the handle when spin outcomes are ready.
-- **Hardware Agnostic Fallback**: Includes a pure procedural tweening fallback ([`EasingHelper.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Utils/EasingHelper.cs)) that seamlessly drives the handle even if animator controllers are bypassed.
+- **Hardware Agnostic Fallback**: Includes a pure procedural tweening fallback ([`EasingHelper.cs`](Assets/Scripts/Utils/EasingHelper.cs)) that seamlessly drives the handle even if animator controllers are bypassed.
 
 ### 🌀 Realistic Reel Animation & Physics
 - **Anticipation Windup**: Reels exhibit a slight reverse pull-up before accelerating downward into full spin velocity.
@@ -162,7 +155,7 @@ When evaluating the build, verify these core mechanics & "juice" details:
   - **Collect Anytime**: Bank the doubled pot at any round or push luck up to 5 consecutive gamble rounds.
 
 ### 🔊 Dynamic Audio & Sound Synthesis
-- Event-driven [`AudioManager`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Audio/AudioManager.cs) supports custom audio clips with automated procedural waveform synthesis:
+- Event-driven [`AudioManager`](Assets/Scripts/Audio/AudioManager.cs) supports custom audio clips with automated procedural waveform synthesis:
   - **Reel Spin / Loop**: Rhythmic mechanical tick stream.
   - **Reel Stop**: Heavy mechanical ratchet click.
   - **Win Jingle**: Harmonic major chord chime cascade.
@@ -196,15 +189,15 @@ graph TD
 ```
 
 1. **Strict Separation of Concerns (MVC Pattern)**:
-   - **Model (`Data` & `Logic`)**: [`PaytableConfig.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Data/PaytableConfig.cs), [`SymbolData.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Data/SymbolData.cs), [`GambleData.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Logic/GambleData.cs), [`WinEvaluator.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Logic/WinEvaluator.cs), [`EconomyManager.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Core/EconomyManager.cs). Completely independent of Unity rendering, allowing deterministic unit testing.
-   - **View (`UI`, `Reel`, `Audio`)**: [`SymbolView.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Reel/SymbolView.cs), [`UIManager.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/UI/UIManager.cs), [`GambleUI.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/UI/GambleUI.cs), [`SlotHandleController.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/UI/SlotHandleController.cs), [`AudioManager.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Audio/AudioManager.cs). Responsible solely for visual presentation, easing curves, and audio cues.
-   - **Controller (`Core`)**: [`SlotMachineController.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Core/SlotMachineController.cs). Coordinates RNG outcome generation, dispatches target grids to the reel views, triggers win evaluation, and updates economy credits.
+   - **Model (`Data` & `Logic`)**: [`PaytableConfig.cs`](Assets/Scripts/Data/PaytableConfig.cs), [`SymbolData.cs`](Assets/Scripts/Data/SymbolData.cs), [`GambleData.cs`](Assets/Scripts/Logic/GambleData.cs), [`WinEvaluator.cs`](Assets/Scripts/Logic/WinEvaluator.cs), [`EconomyManager.cs`](Assets/Scripts/Core/EconomyManager.cs). Completely independent of Unity rendering, allowing deterministic unit testing.
+   - **View (`UI`, `Reel`, `Audio`)**: [`SymbolView.cs`](Assets/Scripts/Reel/SymbolView.cs), [`UIManager.cs`](Assets/Scripts/UI/UIManager.cs), [`GambleUI.cs`](Assets/Scripts/UI/GambleUI.cs), [`SlotHandleController.cs`](Assets/Scripts/UI/SlotHandleController.cs), [`AudioManager.cs`](Assets/Scripts/Audio/AudioManager.cs). Responsible solely for visual presentation, easing curves, and audio cues.
+   - **Controller (`Core`)**: [`SlotMachineController.cs`](Assets/Scripts/Core/SlotMachineController.cs). Coordinates RNG outcome generation, dispatches target grids to the reel views, triggers win evaluation, and updates economy credits.
 
 2. **Decoupled Event Architecture**:
    - Systems communicate via C# `Action` events (`OnBalanceChanged`, `OnSpinInitiated`, `OnSpinResultsReady`, `OnStateChanged`, `OnGambleRequested`). No tight coupling or hard singletons required between the UI and physics layers.
 
 3. **Data-Driven Configuration via ScriptableObjects**:
-   - Symbol sprites, weights (hit probabilities), payline geometries, bet steps, gamble settings, and multiplier values are defined in [`PaytableConfig.asset`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Data/PaytableConfig.asset).
+   - Symbol sprites, weights (hit probabilities), payline geometries, bet steps, gamble settings, and multiplier values are defined in [`PaytableConfig.asset`](Assets/Data/PaytableConfig.asset).
    - Game designers can tune game RTP and balance in seconds without recompiling code.
 
 4. **Zero-GC & WebGL Optimization**:
@@ -262,7 +255,7 @@ Underpin-Services-Unity-Slot-Game/
 │   ├── Settings/                 # Universal Render Pipeline (URP 2D) configuration
 │   └── Sprites/                  # High-res slot machine frames, UI buttons, symbols
 ├── Build/
-│   └── WebGL/                    # Playable WebGL distribution
+│   └── WebGL Desktop/            # Playable WebGL distribution
 ├── Packages/                     # Unity package dependencies
 ├── ProjectSettings/              # Unity project configuration
 └── README.md                     # Comprehensive project documentation
@@ -274,18 +267,18 @@ Underpin-Services-Unity-Slot-Game/
 
 | Requirement | Implementation Status | Key Reference File |
 | :--- | :---: | :--- |
-| **Core 3x3 Reel Mechanics** | ✅ Complete | [`SlotReelController.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Reel/SlotReelController.cs) |
-| **Weighted RNG & Fair Math** | ✅ Complete | [`RNGManager.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Logic/RNGManager.cs) |
-| **5-Payline Win Evaluator** | ✅ Complete | [`WinEvaluator.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Logic/WinEvaluator.cs) |
-| **Betting & Credit Economy** | ✅ Complete | [`EconomyManager.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Core/EconomyManager.cs) |
-| **Anticipation & Easing Physics** | ✅ Complete | [`EasingHelper.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Utils/EasingHelper.cs) |
-| **Interactive Lever Handle** | ✅ Complete | [`SlotHandleController.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/UI/SlotHandleController.cs) |
-| **Wild Symbol Substitution** | ✅ Complete | [`WinEvaluator.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Logic/WinEvaluator.cs) |
-| **Scatter & Free Spins Bonus** | ✅ Complete | [`SlotMachineController.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Core/SlotMachineController.cs) |
-| **🃏 Double-or-Nothing Gamble Feature** | ✅ Complete | [`GambleUI.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/UI/GambleUI.cs) & [`GambleData.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Logic/GambleData.cs) |
-| **Big Win Celebrations** | ✅ Complete | [`WinPopupUI.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/UI/WinPopupUI.cs) |
-| **Paytable Information Modal** | ✅ Complete | [`PaytableUI.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/UI/PaytableUI.cs) |
-| **Dynamic Audio Synthesis** | ✅ Complete | [`AudioManager.cs`](file:///G:/Unity%20Games/Underpin%20Services%20Task/Assets/Scripts/Audio/AudioManager.cs) |
+| **Core 3x3 Reel Mechanics** | ✅ Complete | [`SlotReelController.cs`](Assets/Scripts/Reel/SlotReelController.cs) |
+| **Weighted RNG & Fair Math** | ✅ Complete | [`RNGManager.cs`](Assets/Scripts/Logic/RNGManager.cs) |
+| **5-Payline Win Evaluator** | ✅ Complete | [`WinEvaluator.cs`](Assets/Scripts/Logic/WinEvaluator.cs) |
+| **Betting & Credit Economy** | ✅ Complete | [`EconomyManager.cs`](Assets/Scripts/Core/EconomyManager.cs) |
+| **Anticipation & Easing Physics** | ✅ Complete | [`EasingHelper.cs`](Assets/Scripts/Utils/EasingHelper.cs) |
+| **Interactive Lever Handle** | ✅ Complete | [`SlotHandleController.cs`](Assets/Scripts/UI/SlotHandleController.cs) |
+| **Wild Symbol Substitution** | ✅ Complete | [`WinEvaluator.cs`](Assets/Scripts/Logic/WinEvaluator.cs) |
+| **Scatter & Free Spins Bonus** | ✅ Complete | [`SlotMachineController.cs`](Assets/Scripts/Core/SlotMachineController.cs) |
+| **🃏 Double-or-Nothing Gamble Feature** | ✅ Complete | [`GambleUI.cs`](Assets/Scripts/UI/GambleUI.cs) & [`GambleData.cs`](Assets/Scripts/Logic/GambleData.cs) |
+| **Big Win Celebrations** | ✅ Complete | [`WinPopupUI.cs`](Assets/Scripts/UI/WinPopupUI.cs) |
+| **Paytable Information Modal** | ✅ Complete | [`PaytableUI.cs`](Assets/Scripts/UI/PaytableUI.cs) |
+| **Dynamic Audio Synthesis** | ✅ Complete | [`AudioManager.cs`](Assets/Scripts/Audio/AudioManager.cs) |
 | **WebGL Optimization** | ✅ Complete | Fast loading, zero-GC loop, responsive canvas |
 
 ---
